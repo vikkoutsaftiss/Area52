@@ -1,0 +1,66 @@
+﻿@page
+@model Area52.Pages.Accommodations.AddAccommodationModel
+@using Core.Domain.Accommodations.Models;
+
+<div class="container mt-4">
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-success">@Model.Message</div>
+    }
+
+    <h1>Accommodatie Toevoegen</h1>
+
+
+    <form method="post" class="needs-validation">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Accommodatie type</label>
+            <select asp-for="Accommodation.Type"
+                    class="form-select"
+                    asp-items="Html.GetEnumSelectList<AccommodationType>()">
+                <option value="">-- Maak een keuze --</option>
+            </select>
+            <span asp-validation-for="Accommodation.Type" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Accommodation.Name" class="form-label">Naam</label>
+            <input asp-for="Accommodation.Name" class="form-control" />
+            <span asp-validation-for="Accommodation.Name" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Accommodation.Capacity" class="form-label">Capaciteit</label>
+                <input asp-for="Accommodation.Capacity" class="form-control" />
+                <span asp-validation-for="Accommodation.Capacity" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="Accommodation.BasePrice" class="form-label">Prijs per nacht</label>
+                <div class="input-group">
+                    <span class="input-group-text">€</span>
+                    <input type="text"
+                           asp-for="Accommodation.BasePrice"
+                           class="form-control"
+                           placeholder="0,00" />
+                </div>
+                <span asp-validation-for="Accommodation.BasePrice" class="text-danger"></span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Opslaan</button>
+    </form>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        
+        $.validator.methods.number = function (value, element) {
+            return this.optional(element) || /^-?(?:\d+|\d{1,3}(?:[\s\.,]\d{3})+)(?:[\.,]\d+)?$/.test(value);
+        };
+    </script>
+}

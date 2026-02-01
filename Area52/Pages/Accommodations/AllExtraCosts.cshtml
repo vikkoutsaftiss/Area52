@@ -1,0 +1,23 @@
+﻿@page
+@model Area52.Pages.Accommodations.AllExtraCostsModel
+@{
+}
+<h1>Alle extra kosten</h1>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+
+<div class="cost-grid">
+    @foreach(var cost in Model.Costs)
+    {
+        
+        <div class="cost-card">
+            <ul class="cost-info">
+                <li><strong>Kosten voor </strong> @cost.AccommodationType</li>
+                <li><strong>Type kosten: </strong> @cost.CostType</li>
+                <li><strong>Bedrag: €</strong>@cost.Amount</li>
+
+            </ul>
+        </div>
+    }
+</div>

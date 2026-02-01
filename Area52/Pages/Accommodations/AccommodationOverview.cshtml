@@ -1,0 +1,30 @@
+﻿
+@page
+@model Area52.Pages.Accommodations.AccommodationsModel
+
+<h1 class="page-title">Accommodaties</h1>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="accommodations-grid">
+    @foreach (var accommodation in Model.Accommodations)
+    {
+        <div class="accommodation-card">
+            <h2>@accommodation.Name</h2>
+
+            <ul class="accommodation-info">
+                <li><strong>Type:</strong> @accommodation.Type</li>
+                <li><strong>Capaciteit:</strong> @accommodation.Capacity personen</li>
+                <li><strong>Vanaf:</strong> €@accommodation.BasePrice per nacht</li>
+            </ul>
+
+            <a asp-page="/Accommodations/AccommodationDetails"
+               asp-route-id="@accommodation.Id"
+               class="btn-primary">
+                Bekijk
+            </a>
+
+        </div>
+    }
+</div>
+

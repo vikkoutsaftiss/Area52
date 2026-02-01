@@ -1,0 +1,92 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+@* 1. De Hero Sectie (Nu zonder extra body/head tags) *@
+<div class="hero-section">
+    <h1>Area52 Vakantiepark</h1>
+    <p>Ontsnap aan de dagelijkse drukte en geniet van rust, natuur en comfort in een uniek vakantiepark.</p>
+
+    <div class="hero-button-container">
+        <a href="/Accommodations/AccommodationOverview" class="btn-custom">Bekijk accommodaties</a>
+        <a href="#horeca" class="btn-custom">Bekijk horeca</a>
+        <a href="#restaurants" class="btn-custom">Bekijk restaurants</a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    @* 2. Waarom Area52? *@
+    <section class="mb-5">
+        <h2 class="text-center mb-4">Waarom Area52?</h2>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="feature-box">
+                    <h3>Natuur & Rust</h3>
+                    <p>Gelegen midden in de natuur, ideaal voor wandelen, fietsen en ontspannen.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="feature-box">
+                    <h3>Comfortabele Verblijven</h3>
+                    <p>Moderne accommodaties met alle voorzieningen voor een zorgeloze vakantie.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="feature-box">
+                    <h3>Voor Iedereen</h3>
+                    <p>Geschikt voor gezinnen, stellen en senioren die comfort en rust zoeken.</p>
+                </div>
+            </div>
+        </div>
+    </section>    
+</div>
+
+@* 4. CSS specifiek voor deze pagina (voeg dit toe aan site.css of onderaan hier) *@
+<style>
+    /* Hero styling die de volledige breedte pakt */
+    .hero-section {
+        background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url("https://images.unsplash.com/photo-1501785888041-af3ef285b470") center/cover no-repeat;
+        color: white;
+        text-align: center;
+        padding: 8rem 1rem;
+        margin-top: -1rem; /* Sluit aan op je navbar */
+        width: 100vw;
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
+    }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+
+    .btn-custom {
+        display: inline-block;
+        background-color: #f6ad55;
+        color: #1a202c;
+        padding: 0.8rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 1rem;
+    }
+
+    .feature-box {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        height: 100%;
+        text-align: center;
+    }
+
+        .feature-box h3 {
+            color: #2f855a;
+            margin-bottom: 1rem;
+        }
+</style>

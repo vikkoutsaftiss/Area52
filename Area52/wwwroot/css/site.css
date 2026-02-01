@@ -1,0 +1,143 @@
+.page-title {
+    margin-bottom: 2rem;
+}
+
+.accommodations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.accommodation-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.25rem;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+    .accommodation-card h2 {
+        margin-top: 0;
+    }
+
+.accommodation-info {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+    .accommodation-info li {
+        margin-bottom: 0.4rem;
+    }
+
+.btn-primary {
+    text-align: center;
+    padding: 0.6rem;
+    border-radius: 4px;
+    background-color: #2c7be5;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+    .btn-primary:hover {
+        background-color: #1a68d1;
+    }
+
+.accommodation-form .form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+    .accommodation-form .form-row label {
+        width: 140px;
+        margin-right: 0.5rem;
+    }
+
+    .accommodation-form .form-row input,
+    .accommodation-form .form-row select {
+        flex: 1;
+    }
+
+/* Algemene form layout */
+.reservation-form {
+    max-width: 480px; /* optioneel, voor mooie kolombreedte */
+}
+
+    /* Eén rij: label + input + validation */
+    .reservation-form .form-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+        /* Label: vaste breedte zodat alles uitlijnt */
+        .reservation-form .form-row label {
+            width: 160px; /* eventueel aanpassen */
+            margin-right: 0.5rem;
+        }
+
+        /* Input/select vullen de rest van de ruimte */
+        .reservation-form .form-row input,
+        .reservation-form .form-row select {
+            flex: 1;
+        }
+
+        /* Validatie onder het inputveld laten vallen */
+        .reservation-form .form-row span.text-danger {
+            margin-left: 160px; /* zelfde als label-width */
+            display: block;
+            font-size: 0.85rem;
+        }
+
+/* --- AREA52 NAVIGATIE STYLING --- */
+
+/* 1. De volledige balk: wit, geen schaduw, strakke onderlijn */
+.navbar {
+    background-color: #fff !important;
+    padding: 0 !important; /* Verwijdert de lompheid */
+    border-bottom: 1px solid #e5e5e5 !important;
+    box-shadow: none !important;
+}
+
+    /* 2. De container binnen de navbar: hier bepaal je de smalle breedte */
+    .navbar > .container {
+        max-width: 900px !important; /* Dwingt de tekst in een smalle baan */
+        padding: 0 15px !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        justify-content: flex-start !important;
+    }
+
+/* 3. Het Logo (Area52) */
+.navbar-brand {
+    font-weight: 500;
+    color: #333 !important;
+    margin-right: 2rem !important;
+    padding: 15px 0 !important; /* Bepaalt de hoogte van de witte balk */
+}
+
+/* 4. De links: Home, Accommodaties, etc. */
+.nav-link {
+    color: #555 !important;
+    padding: 15px 1rem !important;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+    .nav-link:hover {
+        color: #0077cc !important;
+    }
+
+/* 5. Verwijder de standaard Bootstrap margin-bottom van de header */
+header .navbar {
+    margin-bottom: 0 !important;
+}
+
+/* Zorg dat de main container (met de foto) direct aansluit */
+.container {
+    max-width: 1000px; /* Iets breder dan de nav voor een gelaagd effect */
+}

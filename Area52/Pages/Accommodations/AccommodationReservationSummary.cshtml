@@ -1,0 +1,11 @@
+﻿@page
+@model Area52.Pages.Accommodations.AccommodationReservationSummaryModel
+@{
+
+}
+
+<h3>Bedankt voor je reservering, @Model.AccommodationReservation.Customer.Name</h3>
+<p>Verblijf: @Model.AccommodationReservation.Accommodation.Name</p>
+<p>Prijs zonder korting: €@Model.AccommodationReservation.UndiscountedPrice</p>
+<p>Korting: €@(Model.AccommodationReservation.Price - Model.AccommodationReservation.UndiscountedPrice)</p>
+<p><strong>Totaalprijs: €@Model.AccommodationReservation.Price</strong></p>

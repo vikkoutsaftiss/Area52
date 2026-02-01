@@ -1,0 +1,102 @@
+﻿@page "{id:int}"
+@model Area52.Pages.Accommodations.AccommodationDetailsModel
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-page="/Accommodations/AccommodationOverview">Accommodaties</a></li>
+            <li class="breadcrumb-item active">@Model.Accommodation.Name</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title h5 mb-0">Details</h3>
+                </div>
+                <div class="card-body">
+                    <h1 class="h4">@Model.Accommodation.Name</h1>
+                    <hr />
+                    <dl class="row mb-0">
+                        <dt class="col-sm-5">Type</dt>
+                        <dd class="col-sm-7">@Model.Accommodation.Type</dd>
+
+                        <dt class="col-sm-5">Capaciteit</dt>
+                        <dd class="col-sm-7">@Model.Accommodation.Capacity personen</dd>
+
+                        <dt class="col-sm-5">Prijs</dt>
+                        <dd class="col-sm-7 text-success fw-bold">€@Model.Accommodation.BasePrice.ToString("F2")</dd>
+
+                        <dt class="col-sm-5">Extra kosten</dt>
+                        <dd class="col-sm-7">€@Model.Accommodation.Cost.Amount.ToString("F2")</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h3 class="card-title h5 mb-0">Direct Reserveren</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-route-id="@Model.Accommodation.Id" class="needs-validation">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Reservation.StartDate" class="form-label">Begindatum</label>
+                                <input type="date" asp-for="Reservation.StartDate" class="form-control" />
+                                <span asp-validation-for="Reservation.StartDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Reservation.EndDate" class="form-label">Einddatum</label>
+                                <input type="date" asp-for="Reservation.EndDate" class="form-control" />
+                                <span asp-validation-for="Reservation.EndDate" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Reservation.Persons" class="form-label">Aantal personen</label>
+                            <input type="number" asp-for="Reservation.Persons" class="form-control" />
+                            <span asp-validation-for="Reservation.Persons" class="text-danger"></span>
+                        </div>
+
+                        <hr class="my-4" />
+                        <h5 class="mb-3">Uw Gegevens</h5>
+
+                        <div class="mb-3">
+                            <label asp-for="Reservation.Customer.Name" class="form-label">Naam</label>
+                            <input type="text" asp-for="Reservation.Customer.Name" class="form-control" placeholder="Volledige naam" />
+                            <span asp-validation-for="Reservation.Customer.Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Reservation.Customer.Email" class="form-label">Email</label>
+                                <input type="email" asp-for="Reservation.Customer.Email" class="form-control" placeholder="naam@voorbeeld.nl" />
+                                <span asp-validation-for="Reservation.Customer.Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Reservation.Customer.PhoneNumber" class="form-label">Telefoonnummer</label>
+                                <input type="tel" asp-for="Reservation.Customer.PhoneNumber" class="form-control" placeholder="06 12345678" />
+                                <span asp-validation-for="Reservation.Customer.PhoneNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">Reserveren</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
