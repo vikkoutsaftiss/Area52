@@ -21,3 +21,6 @@ In deze module heb ik de volgende technieken en patronen toegepast:
 - Backend: C# | .NET 8 (Razor Pages)
 - Database: MySQL
 - Versiebeheer: Git
+
+## Documentatie
+Indien gewenst kan ik altijd mijn uitgebreide en zeer goed beoordeelde design document aanleveren voor meer diepgang.
